@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elara Studio | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4ece1;
+      --surface: #fbf7ee;
+      --surface-2: #efe3cf;
+      --text: #16130f;
+      --muted: #6d6257;
+      --accent: #c96d3d;
+      --accent-2: #0f7a72;
+      --border: rgba(22, 19, 15, 0.08);
+      --shadow: 0 24px 60px rgba(22, 19, 15, 0.08);
+      --radius: 18px;
+      --max-width: 1180px;
+      --transition: 0.35s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(201, 109, 61, 0.06), transparent 18%),
+        linear-gradient(180deg, #f7f0e3 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+      opacity: 0.18;
+      z-index: 0;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      padding: 110px 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.38em;
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 4vw, 4rem);
+      line-height: 0.9;
+      margin-bottom: 14px;
+    }
+
+    .section-text {
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(244, 236, 225, 0.74);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), #f2a67a);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.88rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-btn {
+      display: none;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 84px 0 110px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 6vw, 5.7rem);
+      line-height: 0.82;
+      margin-bottom: 18px;
+      letter-spacing: -0.03em;
+      max-width: 12ch;
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 54ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform var(--transition), background var(--transition), color var(--transition), box-shadow var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--accent);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.34);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.46);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 640px;
+    }
+
+    .visual-card {
+      position: absolute;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .visual-card.main {
+      inset: 60px 0 0 56px;
+      background:
+        linear-gradient(180deg, rgba(15, 122, 114, 0.06), rgba(15, 122, 114, 0.01)),
+        url('https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?auto=format&fit=crop&w=900&q=80') center/cover;
+    }
+
+    .visual-card.side {
+      width: 42%;
+      height: 210px;
+      right: 0;
+      top: 0;
+      background:
+        linear-gradient(180deg, rgba(201, 109, 61, 0.12), rgba(201, 109, 61, 0.02)),
+        url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=700&q=80') center/cover;
+    }
+
+    .visual-card.bottom {
+      width: 54%;
+      height: 180px;
+      left: 0;
+      bottom: 0;
+      background:
+        linear-gradient(180deg, rgba(22,19,15,0.06), rgba(22,19,15,0.02)),
+        url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=80') center/cover;
+    }
+
+    .visual-label {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      background: rgba(255,255,255,0.84);
+      backdrop-filter: blur(8px);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .about-panel {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 38px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-image {
+      min-height: 460px;
+      border-radius: 12px;
+      background:
+        linear-gradient(180deg, rgba(15, 122, 114, 0.06), rgba(15, 122, 114, 0.02)),
+        url('https://images.unsplash.com/photo-1520637836862-4d197d17c83a?auto=format&fit=crop&w=900&q=80') center/cover;
+    }
+
+    .quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 3vw, 3rem);
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.75rem;
+      color: var(--accent-2);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 36px;
+    }
+
+    .work-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      min-height: 440px;
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .work-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .work-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .work-overlay {
+      position: absolute;
+      inset: auto 16px 16px 16px;
+      background: linear-gradient(180deg, rgba(22,19,15,0), rgba(22,19,15,0.78));
+      color: #fff;
+      padding: 22px 18px;
+      border-radius: 14px;
+    }
+
+    .work-overlay span {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #f3caa6;
+      margin-bottom: 8px;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .contact-card,
+    .form-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 36px;
+    }
+
+    .contact-card {
+      background:
+        linear-gradient(180deg, rgba(201, 109, 61, 0.08), rgba(15, 122, 114, 0.05)),
+        var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(201, 109, 61, 0.12);
+    }
+
+    textarea {
+      min-height: 160px;
+      resize: vertical;
+    }
+
+    footer {
+      padding: 26px 0 50px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about-panel,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 520px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(100% - 32px, 100%);
+      }
+
+      .section {
+        padding: 90px 0;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: rgba(244, 236, 225, 0.98);
+        flex-direction: column;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--border);
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-btn {
+        display: block;
+      }
+
+      .hero {
+        padding: 56px 0 90px;
+      }
+
+      .hero-copy h1 {
+        max-width: 100%;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-meta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-visual {
+        min-height: 460px;
+      }
+
+      .visual-card.main {
+        inset: 40px 0 0 22px;
+      }
+
+      .visual-card.side {
+        width: 48%;
+        height: 150px;
+      }
+
+      .visual-card.bottom {
+        width: 58%;
+        height: 140px;
+      }
+
+      .about-panel,
+      .contact-card,
+      .form-card {
+        padding: 28px;
+      }
+
+      .stats-row,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="brand">
+          <span class="brand-mark">E</span>
+          <span>Elara Studio</span>
+        </a>
+        <button class="nav-btn" aria-label="Open menu">?</button>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#gallery">Works</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Visual storyteller</span>
+          <h1>Crafting quiet moments into bold imagery.</h1>
+          <p>
+            I create immersive art direction, photography, and visual narratives that turn everyday spaces into unforgettable experiences.
+          </p>
+          <div class="hero-actions">
+            <a href="#gallery" class="btn btn-primary">View Portfolio</a>
+            <a href="#contact" class="btn btn-secondary">Book a Project</a>
+          </div>
+          <div class="hero-meta">
+            <span class="meta-pill">Available for commissions</span>
+            <span class="meta-pill">Based in Brooklyn</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-card main">
+            <div class="visual-label">Spring Collection</div>
+          </div>
+          <div class="visual-card side"></div>
+          <div class="visual-card bottom"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-panel">
+          <div class="about-image"></div>
+          <div>
+            <span class="eyebrow">Artist statement</span>
+            <p class="quote">&ldquo;I'm drawn to the tension between softness and structure, memory and motion.&rdquo;</p>
+            <p class="section-text">
+              My practice blends photography, installation, and color-led storytelling to explore identity, place, and the quiet rhythms of modern life. Every project is built to feel intimate, tactile, and alive.
+            </p>
+            <div class="stats-row">
+              <div class="stat">
+                <strong>14+</strong>
+                <span>Years creating</span>
+              </div>
+              <div class="stat">
+                <strong>72</strong>
+                <span>Featured works</span>
+              </div>
+              <div class="stat">
+                <strong>28</strong>
+                <span>International shows</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <span class="eyebrow">Featured works</span>
+        <h2 class="section-title">Selected projects</h2>
+        <p class="section-text">A collection of recent commissions, exhibitions, and personal series.</p>
+        <div class="gallery-grid">
+          <article class="work-card">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=700&q=80" alt="Portrait series">
+            <div class="work-overlay">
+              <span>Portrait</span>
+              <h3>Afterlight</h3>
+            </div>
+          </article>
+          <article class="work-card">
+            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=700&q=80" alt="Editorial photography">
+            <div class="work-overlay">
+              <span>Editorial</span>
+              <h3>Quiet Forms</h3>
+            </div>
+          </article>
+          <article class="work-card">
+            <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=700&q=80" alt="Interior design collaboration">
+            <div class="work-overlay">
+              <span>Interior</span>
+              <h3>Material Memory</h3>
+            </div>
+          </article>
+          <article class="work-card">
+            <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=80" alt="Installation work">
+            <div class="work-overlay">
+              <span>Installation</span>
+              <h3>Color Study</h3>
+            </div>
+          </article>
+          <article class="work-card">
+            <img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?auto=format&fit=crop&w=900&q=80" alt="Fashion photography">
+            <div class="work-overlay">
+              <span>Fashion</span>
+              <h3>Midnight Bloom</h3>
+            </div>
+          </article>
+          <article class="work-card">
+            <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=700&q=80" alt="Still life photography">
+            <div class="work-overlay">
+              <span>Still Life</span>
+              <h3>Studio Light</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-wrap">
+        <div class="contact-card">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h2 class="section-title">Let's create something lasting.</h2>
+            <p class="section-text">
+              For commissions, collaborations, or gallery inquiries, I'd love to hear about your next project.
+            </p>
+          </div>
+          <div class="contact-list">
+            <div class="contact-item">Email: hello@elarastudio.com</div>
+            <div class="contact-item">Location: Brooklyn, New York</div>
+            <div class="contact-item">Phone: +1 (555) 482-1092</div>
+          </div>
+        </div>
+        <div class="form-card">
+          <form>
+            <input type="text" placeholder="Name" />
+            <input type="email" placeholder="Email" />
+            <input type="text" placeholder="Project type" />
+            <textarea placeholder="Tell me about your idea"></textarea>
+            <button class="btn btn-primary" type="submit">Send Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="year"></span> Elara Studio — Visual Art & Direction
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.nav-btn');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuButton.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
